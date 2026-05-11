@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Rating Component</title>
+  <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- ===== Rating State ===== -->
+    <div class="state-rating" id="stateRating">
+
+      <div class="star-icon-wrapper">
+        <img src="icon-star.svg" alt="Star icon" />
+      </div>
+
+      <h1 class="card-title">How did we do?</h1>
+
+      <p class="card-body">
+        Please let us know how we did with your support request.
+        All feedback is appreciated to help us improve our offering!
+      </p>
+
+      <div class="rating-buttons" role="group" aria-label="Rating from 1 to 5">
+        <button class="rating-btn" data-value="1" aria-label="Rate 1 out of 5">1</button>
+        <button class="rating-btn" data-value="2" aria-label="Rate 2 out of 5">2</button>
+        <button class="rating-btn" data-value="3" aria-label="Rate 3 out of 5">3</button>
+        <button class="rating-btn" data-value="4" aria-label="Rate 4 out of 5">4</button>
+        <button class="rating-btn" data-value="5" aria-label="Rate 5 out of 5">5</button>
+      </div>
+
+      <button class="submit-btn" id="submitBtn">SUBMIT</button>
+
+    </div>
+
+    <!-- ===== Thank You State ===== -->
+    <div class="state-thank-you" id="stateThankYou">
+
+      <img
+        class="thank-you-illustration"
+        src="illustration-thank-you.svg"
+        alt="Thank you illustration"
+      />
+
+      <span class="selected-badge" id="selectedBadge">You selected 4 out of 5</span>
+
+      <h2 class="thank-you-title">Thank you!</h2>
+
+      <p class="thank-you-body">
+        We appreciate you taking the time to give a rating.
+        If you ever need more support, don't hesitate to get in touch!
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    const ratingBtns = document.querySelectorAll('.rating-btn');
+    const submitBtn = document.getElementById('submitBtn');
+    const stateRating = document.getElementById('stateRating');
+    const stateThankYou = document.getElementById('stateThankYou');
+    const selectedBadge = document.getElementById('selectedBadge');
+
+    let selectedRating = null;
+
+    ratingBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        ratingBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedRating = btn.dataset.value;
+      });
+    });
+
+    submitBtn.addEventListener('click', () => {
+      if (!selectedRating) return;
+
+      selectedBadge.textContent = `You selected ${selectedRating} out of 5`;
+      stateRating.classList.add('hidden');
+      stateThankYou.classList.add('active');
+    });
+  </script>
+
+</body>
+</html>

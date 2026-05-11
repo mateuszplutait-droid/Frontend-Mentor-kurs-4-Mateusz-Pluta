@@ -1,0 +1,203 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #131519;
+  --bg-card: #1e2430;
+  --bg-star-icon: #2b3246;
+  --bg-rating-btn: #2b3246;
+  --bg-rating-hover: #3d4560;
+  --color-orange: #fc7614;
+  --color-white: #ffffff;
+  --color-text-muted: #9aa0b0;
+  --color-selected-badge-bg: #2b3246;
+  --font-main: 'Overpass', sans-serif;
+  --radius-card: 24px;
+  --radius-btn: 50px;
+  --transition: 0.2s ease;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+  font-family: var(--font-main);
+  padding: 24px;
+}
+
+/* ===== Card ===== */
+.card {
+  background: radial-gradient(ellipse at top left, #283044 0%, var(--bg-card) 60%);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  max-width: 412px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Rating State ===== */
+.state-rating,
+.state-thank-you {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.state-thank-you {
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  display: none;
+}
+
+.state-thank-you.active {
+  display: flex;
+}
+
+.state-rating.hidden {
+  display: none;
+}
+
+/* ===== Star Icon ===== */
+.star-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background-color: var(--bg-star-icon);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.star-icon-wrapper img {
+  width: 17px;
+  height: 16px;
+}
+
+/* ===== Heading & Body Text ===== */
+.card-title {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.card-body {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ===== Rating Buttons ===== */
+.rating-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.rating-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--bg-rating-btn);
+  color: var(--color-text-muted);
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+}
+
+.rating-btn:hover {
+  background-color: var(--color-text-muted);
+  color: var(--color-white);
+  transform: scale(1.05);
+}
+
+.rating-btn.selected {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-btn);
+  border: none;
+  background-color: var(--color-white);
+  color: var(--bg-card);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.submit-btn:hover {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  transform: scale(1.01);
+}
+
+/* ===== Thank You State ===== */
+.thank-you-illustration {
+  width: 162px;
+  height: 108px;
+}
+
+.selected-badge {
+  background-color: var(--bg-star-icon);
+  color: var(--color-orange);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 20px;
+  border-radius: 50px;
+  display: inline-block;
+}
+
+.thank-you-title {
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.thank-you-body {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .rating-buttons {
+    gap: 10px;
+  }
+
+  .rating-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+}
